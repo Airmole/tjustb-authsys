@@ -221,8 +221,8 @@ class Login extends Base
         $errorMessages = [
             '该账号非常用账号或用户名密码有误' => ['code' => 403, 'data' => '账号或密码错误'],
             '您提供的用户名或者密码有误' => ['code' => 403, 'data' => '用户名或密码错误'],
-            '登录凭证不可用' => ['code' => 403, 'data' => '登录凭证不可用'],
-            '图形动态码错误' => ['code' => 403, 'data' => '失败次数过多，请手动登录教务网后再试'],
+            '登录凭证不可用' => ['code' => 450, 'data' => '登录凭证不可用'],
+            '图形动态码错误' => ['code' => 451, 'data' => '失败次数过多，请手动登录教务网后再试'],
         ];
         foreach ($errorMessages as $pattern => $errorResult) {
             if (str_contains($response['data'], $pattern)) return $errorResult;
